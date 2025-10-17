@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hai Nyettt</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #333;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    color: #ff6b9d;
+    font-size: 2.8em;
+    margin-bottom: 10px;
+  }
+
+  .age {
+    font-size: 1.3em;
+    color: #ff4757;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #ff6b9d;
+    box-shadow: 0 10px 25px rgba(255,107,157,0.3);
+  }
+
+  .heart {
+    font-size: 3em;
+    color: #ff6b9d;
+    animation: heartbeat 1.5s infinite;
+    margin: 15px 0;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+  }
+
+  .btn {
+    background: #ff6b9d;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1em;
+    margin: 8px;
+    transition: 0.3s;
+  }
+  .btn:hover {background:#ff4757; transform:scale(1.05)}
+
+  .btn-music {
+    background: linear-gradient(45deg, #ff6b9d, #4ecdc4);
+  }
+
+  .btn-amplop {
+    background: linear-gradient(45deg, #ff6b9d, #ff4757);
+    padding: 16px 34px;
+    box-shadow: 0 5px 15px rgba(255,107,157,0.4);
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: linear-gradient(135deg, #fff, #ffeef0);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(255,107,157,0.5);
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal h2 {
+    color: #ff6b9d;
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  .modal p {
+    font-size: 1.05em;
+    margin: 12px 0;
+    line-height: 1.6;
+  }
+
+  /* FOTO 1 - Polaroid style */
+  .photo-polaroid {
+    margin-top: 10px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    padding: 8px;
+    width: 160px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    transition: 0.3s;
+  }
+  .photo-polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+  .photo-polaroid img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  /* Galeri Gantung Zigzag */
+  .string-gallery {
+    position: relative;
+    margin-top: 40px;
+    padding: 30px 0;
+  }
+
+  .string {
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 2px;
+    background: linear-gradient(90deg, #ffb6c1, #ff6b9d);
+    border-radius: 2px;
+  }
+
+  .string-gallery img {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: white;
+    padding: 5px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+
+  .string-gallery img:hover {
+    transform: scale(1.05) rotate(2deg);
+  }
+
+  .photo-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+  }
+
+  .photo-line img:nth-child(1) { top: -10px; transform: rotate(-3deg); }
+  .photo-line img:nth-child(2) { top: 15px; transform: rotate(2deg); }
+  .photo-line img:nth-child(3) { top: -12px; transform: rotate(-2deg); }
+  .photo-line img:nth-child(4) { top: 18px; transform: rotate(3deg); }
+
+  .close-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-size: 1em;
+  }
+
+  .close-btn:hover {
+    background: #ff6b9d;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎉 Anisa Ramadhani 🎉</h1>
+  <div class="age">Selamat Ulang Tahun ke-20! 🥳</div>
+
+  <img src="ye.jpg" alt="Foto spesial" class="photo">
+
+  <div class="heart">💖</div>
+
+  <button class="btn btn-music" onclick="playMusic()">Dengerin Lagu 🎵</button>
+  <button class="btn btn-amplop" onclick="openAmplop()">💌 Buka Amplop Ajaib</button>
+</div>
+
+<!-- Modal Amplop -->
+<div class="modal" id="amplopModal">
+  <div class="modal-content">
+    <h2>🌟 SELAMAT ULANG TAHUN CANTIIK, ANISA RAMADHANI! 🌟</h2>
+    <p>Kak, ini hari spesial kamu. Selamat ultah ya kak, sehat selalu, panjang umur, dan semoga semua mimpi kamu kejadian! 💕</p>
+    <p>LU ITU SPESIAL buat gua tapi gua masih blom bisa buat lu merasa begitu. Maafin gua ya yang slalu gada waktu buat lu ka. Gua sayang sama lu meski jarang diucap. ❤️‍🔥</p>
+    <p>Tetep jadi orang yang gua kenal ya ka sampe gua bener-bener bisa treat lo lebih baik ❤️‍🔥</p>
+
+    <p><strong>Dari:</strong> ade ade gemush soft spoken and siapa tau bisa jadi be urr men ❤‍🔥</p>
+    
+    <!-- Foto 1 (Polaroid style) -->
+    <div class="photo-polaroid">
+      <img src="1.jpg" alt="foto 1">
+    </div>
+
+    <p><em>"Being strong women for urself ya ka and goodluck for your goals."</em></p>
+
+    <!-- Galeri Zigzag -->
+    <div class="string-gallery">
+      <div class="string"></div>
+      <div class="photo-line">
+        <img src="2.jpg" alt="foto 2">
+        <img src="3.jpg" alt="foto 3">
+        <img src="4.jpg" alt="foto 4">
+        <img src="5.jpg" alt="foto 5">
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closeAmplop()">Tutup 💌</button>
+  </div>
+</div>
+
+<script>
+  function playMusic(){
+    const spotifyLink = 'https://open.spotify.com/track/3FPlY1uqTe1oFfIgI0BnoA?si=iIrvJWzPSc6N5fBG7CR7cw';
+    window.open(spotifyLink, '_blank');
+  }
+  function openAmplop(){
+    document.getElementById('amplopModal').style.display='flex';
+  }
+  function closeAmplop(){
+    document.getElementById('amplopModal').style.display='none';
+  }
+</script>
+
+</body>
+</html>
